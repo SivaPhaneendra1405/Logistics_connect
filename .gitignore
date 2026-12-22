@@ -1,0 +1,4 @@
+target/
+.idea/
+src/test/resources/config.local.properties
+.env

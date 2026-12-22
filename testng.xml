@@ -1,0 +1,6 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Tatva Connect">
+  <test name="Smoke">
+    <classes><class name="ai.withtatva.connect.tests.LoginSmokeTest"/></classes>
+  </test>
+</suite>
