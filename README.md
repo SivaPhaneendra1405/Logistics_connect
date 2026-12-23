@@ -1,6 +1,6 @@
 # Tatva Connect UI automation
 
-This project uses Selenium WebDriver, Java 25, Maven, and TestNG.
+This project uses Selenium WebDriver, Java 17 or newer, Maven, and TestNG.
 
 ## Project layout
 
@@ -19,7 +19,7 @@ Do not put real usernames or passwords in `config.properties` or commit them. If
 
 ## Run
 
-Install Java 25, Maven, and Google Chrome, then run:
+Install Java 17 or newer, Maven, and Google Chrome, then run:
 
 ```sh
 mvn test
