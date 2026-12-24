@@ -1,4 +1,5 @@
 target/
+.m2/
 .idea/
 src/test/resources/config.local.properties
 .env

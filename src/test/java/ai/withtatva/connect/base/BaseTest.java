@@ -14,7 +14,9 @@ public class BaseTest {
         ChromeOptions o = new ChromeOptions();
         o.addArguments("--window-size=1280,900");
         o.addArguments("--disable-gpu");
-        // UI tests intentionally run with a visible browser. Do not add a headless argument here.
+        if (Boolean.parseBoolean(Config.get("headless"))) {
+            o.addArguments("--headless=new");
+        }
         driver = new ChromeDriver(o); // Selenium Manager fetches the driver
         driver.get(Config.get("base.url"));
     }

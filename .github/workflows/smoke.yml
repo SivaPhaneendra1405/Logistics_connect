@@ -6,8 +6,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
-        with: { distribution: temurin, java-version: '25', cache: maven }
-      - run: mvn -B test -Dheadless=true
+        with: { distribution: temurin, java-version: '17', cache: maven }
+      - name: Run UI smoke flow
+        run: mvn -B test -Dheadless=true
+        env:
+          TEST_PHONE: ${{ secrets.TEST_PHONE }}
+          TEST_PICKUP_ADDRESS: ${{ secrets.TEST_PICKUP_ADDRESS }}
+          TEST_DROP_ADDRESS: ${{ secrets.TEST_DROP_ADDRESS }}
+          TATVA_OTP_API_URL: ${{ vars.TATVA_OTP_API_URL }}
+          TATVA_OTP_API_HEADER: ${{ vars.TATVA_OTP_API_HEADER }}
+          TATVA_OTP_API_TOKEN: ${{ secrets.TATVA_OTP_API_TOKEN }}
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: reports, path: 'target/surefire-reports/**' }
