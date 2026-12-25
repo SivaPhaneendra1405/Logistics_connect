@@ -18,6 +18,8 @@ public class BaseTest {
         }
         o.addArguments("--window-size=1280,900");
         o.addArguments("--disable-gpu");
+        o.addArguments("--no-sandbox");
+        o.addArguments("--disable-dev-shm-usage");
         if (Boolean.parseBoolean(Config.get("headless"))) {
             o.addArguments("--headless=new");
         }
