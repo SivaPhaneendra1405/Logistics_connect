@@ -12,6 +12,10 @@ public class BaseTest {
     @BeforeMethod
     public void start() {
         ChromeOptions o = new ChromeOptions();
+        String chromeBinary = System.getenv("CHROME_BIN");
+        if (chromeBinary != null && !chromeBinary.isBlank()) {
+            o.setBinary(chromeBinary);
+        }
         o.addArguments("--window-size=1280,900");
         o.addArguments("--disable-gpu");
         if (Boolean.parseBoolean(Config.get("headless"))) {

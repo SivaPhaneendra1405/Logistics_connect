@@ -7,9 +7,17 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17', cache: maven }
+      - name: Set up Chrome and matching ChromeDriver
+        id: chrome
+        uses: browser-actions/setup-chrome@v2
+        with:
+          chrome-version: stable
+          install-dependencies: true
+          install-chromedriver: true
       - name: Run UI smoke flow
-        run: mvn -B test -Dheadless=true
+        run: mvn -B test -Dheadless=true "-Dwebdriver.chrome.driver=${{ steps.chrome.outputs.chromedriver-path }}"
         env:
+          CHROME_BIN: ${{ steps.chrome.outputs.chrome-path }}
           TEST_PHONE: ${{ secrets.TEST_PHONE }}
           TEST_PICKUP_ADDRESS: ${{ secrets.TEST_PICKUP_ADDRESS }}
           TEST_DROP_ADDRESS: ${{ secrets.TEST_DROP_ADDRESS }}
