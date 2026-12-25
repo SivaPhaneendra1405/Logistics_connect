@@ -27,8 +27,18 @@ public class LoginPage extends BasePage {
     /** Enters a test phone number without storing it in source code. */
     public LoginPage enterPhoneNumber(String phoneNumber) {
         WebElement field = visible(phoneField);
+        String normalizedPhoneNumber = phoneNumber.replaceAll("[^0-9]", "");
+        if (normalizedPhoneNumber.startsWith("91") && normalizedPhoneNumber.length() == 12) {
+            normalizedPhoneNumber = normalizedPhoneNumber.substring(2);
+        } else if (normalizedPhoneNumber.startsWith("0") && normalizedPhoneNumber.length() == 11) {
+            normalizedPhoneNumber = normalizedPhoneNumber.substring(1);
+        }
+        if (!normalizedPhoneNumber.matches("[6-9][0-9]{9}")) {
+            throw new IllegalArgumentException(
+                    "TEST_PHONE must be a valid 10-digit Indian mobile number");
+        }
         field.clear();
-        field.sendKeys(phoneNumber);
+        field.sendKeys(normalizedPhoneNumber);
         return this;
     }
 
